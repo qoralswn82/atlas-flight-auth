@@ -1,5 +1,8 @@
 # Spring Boot: 계층 구조(들여쓰기)와 키-값 콜론 뒤 공백 문법이 맞습니다.
 spring:
+  config:
+    # 로컬 공통 설정(DB 스키마·계정·비밀번호 등) — 키 목록은 메타 레포 .claude/skills/db-setup/env.example 참고
+    import: optional:file:${user.home}/.config/atlas-flight/.env[.properties]
   application:
     name: auth
   flyway:
@@ -8,8 +11,8 @@ spring:
     baseline-on-migrate: true
   datasource:
     # log4jdbc 래퍼 + MariaDB 드라이버(mariadb-java-client) 조합 — customer/core-data 모듈과 동일
-    url: jdbc:log4jdbc:mariadb://localhost:3306/ATF_AUTH?allowMultiQueries=true
-    username: atf_auth_admin
+    url: jdbc:log4jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${AUTH_DB_SCHEMA}?allowMultiQueries=true
+    username: ${AUTH_DB_USERNAME}
     # YAML에서 ! 는 특수문자일 수 있어 반드시 따옴표로 감쌉니다.
     password: ${DB_PASSWORD}
     driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
