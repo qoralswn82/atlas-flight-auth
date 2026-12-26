@@ -26,10 +26,10 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class UserEntity {
 	@Id
-	@Column(name = "CUSTOMER_ID", length = 30, nullable = false)
+	@Column(name = "CUST_ID", length = 30, nullable = false)
 	private String customerId;
 
-	@Column(name = "PASSWORD", nullable = false, length = 255)
+	@Column(name = "PSWD", nullable = false, length = 255)
 	private String password;
 
 	@Column(name = "SALT", nullable = false, length = 128)

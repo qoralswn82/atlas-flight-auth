@@ -5,8 +5,8 @@
 
 CREATE TABLE TBL_USER
 (
-    CUSTOMER_ID VARCHAR(30)                        NOT NULL COMMENT '고객_아이디' PRIMARY KEY,
-    PASSWORD  VARCHAR(255)                         NOT NULL COMMENT '비밀번호_해시(Base64)',
+    CUST_ID   VARCHAR(30)                        NOT NULL COMMENT '고객_아이디' PRIMARY KEY,
+    PSWD      VARCHAR(255)                         NOT NULL COMMENT '비밀번호_해시(Base64)',
     SALT      VARCHAR(128)                         NOT NULL COMMENT '비밀번호_salt(Base64)',
     REG_DT    DATETIME DEFAULT CURRENT_TIMESTAMP() NOT NULL COMMENT '등록_일시',
     RGTR_ID   VARCHAR(30)                                   COMMENT '등록자_아이디',
